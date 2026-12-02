@@ -23,5 +23,8 @@
     <ClInclude Include="Source\Framebuffer.h">
       <Filter>Source</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Ray.h">
+      <Filter>Source</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
