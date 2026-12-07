@@ -1,0 +1,28 @@
+#pragma once
+
+#include <vector>
+#include <memory>
+#include <glm/glm.hpp>
+
+#include "Ray.h"
+#include "Camera.h"
+#include "Framebuffer.h"
+#include "Object.h"
+
+class Scene
+{
+public:
+    Scene() = default;
+    ~Scene();
+
+    void Render(Framebuffer& framebuffer, Camera& camera);
+
+private:
+    glm::vec3 GetSkyColor(const Ray& ray) const;
+
+private:
+    std::vector<std::unique_ptr<Object>> m_objects;
+
+    glm::vec3 m_skyTop{ 0.5f, 0.7f, 1.0f };
+    glm::vec3 m_skyBottom{ 1.0f, 1.0f, 1.0f };
+};
