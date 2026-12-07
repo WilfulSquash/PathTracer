@@ -12,6 +12,7 @@
 class Scene
 {
 public:
+    void AddObject(std::unique_ptr<Object> object);
     Scene() = default;
     ~Scene();
 
@@ -20,7 +21,6 @@ public:
 private:
     glm::vec3 GetSkyColor(const Ray& ray) const;
 
-private:
     std::vector<std::unique_ptr<Object>> m_objects;
 
     glm::vec3 m_skyTop{ 0.5f, 0.7f, 1.0f };

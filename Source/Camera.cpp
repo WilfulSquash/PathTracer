@@ -26,5 +26,5 @@ void Camera::CalculateViewport()
     m_vertical = viewportHeight * m_up;
 
     // TODO: Calculate the lower-left viewport position.
-    m_lowerLeft = m_eye - m_forward - (m_horizontal / 2.0f) - (m_vertical / 2.0f);
+    m_lowerLeft = m_eye + m_forward - (m_horizontal / 2.0f) - (m_vertical / 2.0f);
 }

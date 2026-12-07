@@ -2,8 +2,11 @@
 #include "Framebuffer.h"
 #include "Camera.h"
 #include "Scene.h"
+#include "Sphere.h"
 
-int main(int argc, char* argv[])
+#include <memory>
+
+int main()
 {
     constexpr int WIDTH = 800;
     constexpr int HEIGHT = 600;
@@ -17,13 +20,39 @@ int main(int argc, char* argv[])
     }
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
-
     Camera camera(static_cast<float>(WIDTH) / static_cast<float>(HEIGHT));
 
     Scene scene;
 
-    bool quit = false;
+    // Large red
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 0, 0, -5 },
+        1.0f,
+        glm::vec3{ 1, 0, 0 }
+    ));
 
+    // Yellow sphere
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 1, 0, -7 },
+        1.5f,
+        glm::vec3{ 1, 1, 0 }
+    ));
+
+    // Green sphere
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ -1.5f, 0, -5 },
+        0.8f,
+        glm::vec3{ 0, 1, 0 }
+    ));
+
+    // Blue sphere
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 1.5f, 0, -5 },
+        0.8f,
+        glm::vec3{ 0, 0, 1 }
+    ));
+
+    bool quit = false;
     while (!quit)
     {
         SDL_Event event;
@@ -37,18 +66,13 @@ int main(int argc, char* argv[])
 
         if (quit) break;
 
-        // Clear the framebuffer to black.
         framebuffer.Clear();
 
-        // Render the scene into the framebuffer.
         scene.Render(framebuffer, camera);
 
-        // Upload the pixel data to the SDL texture.
         framebuffer.Update();
 
-        // Display the framebuffer texture.
         renderer.Present(framebuffer.GetTexture());
     }
-
     return 0;
 }
