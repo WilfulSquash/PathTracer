@@ -3,6 +3,7 @@
 #include "Camera.h"
 #include "Scene.h"
 #include "Sphere.h"
+#include "Plane.h"
 
 #include <memory>
 
@@ -50,6 +51,13 @@ int main()
         glm::vec3{ 1.5f, 0, -5 },
         0.8f,
         glm::vec3{ 0, 0, 1 }
+    ));
+
+	// Cyan plane
+    scene.AddObject(std::make_unique<Plane>(
+        glm::vec3{ 0, -1, 0 },
+        glm::vec3{ 0, 1, 0 },
+        glm::vec3{ 0, 1, 1 }
     ));
 
     bool quit = false;
