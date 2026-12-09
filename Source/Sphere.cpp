@@ -18,8 +18,8 @@ bool Sphere::Hit(const Ray& ray, float tMin, float tMax, HitRecord& hit) const
     // Calculate the surface normal.
     hit.normal = (hit.point - m_position) / m_radius;
 
-    // Store the sphere's color.
-    hit.color = m_color;
+    // Store the sphere's material.
+    hit.material = m_material;
 
     return true;
 }

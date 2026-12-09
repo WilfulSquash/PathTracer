@@ -1,14 +1,17 @@
 #pragma once
 
 #include "Ray.h"
+#include "Material.h"
+
 #include <glm/glm.hpp>
+#include <memory>
 
 class Object
 {
 public:
-    Object(const glm::vec3& position, const glm::vec3& color) :
+    Object(const glm::vec3& position, std::shared_ptr<Material> material) :
         m_position{ position },
-        m_color{ color }
+        m_material{ material }
     {
     }
 
@@ -23,5 +26,5 @@ public:
 
 protected:
     glm::vec3 m_position{};
-    glm::vec3 m_color{ 1, 1, 1 };
+    std::shared_ptr<Material> m_material;
 };

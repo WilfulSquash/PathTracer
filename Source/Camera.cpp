@@ -1,30 +1,38 @@
 #include "Camera.h"
 
+void Camera::SetView(const glm::vec3& eye, const glm::vec3& target, const glm::vec3& up)
+{
+	m_eye = eye;
+	m_forward = glm::normalize(target - eye);
+	m_right = glm::normalize(glm::cross(m_forward, up));
+	m_up = glm::normalize(glm::cross(m_right, m_forward));
+
+	CalculateViewport();
+}
+
 Ray Camera::GetRay(const glm::vec2& uv) const
 {
-    Ray ray;
+	Ray ray;
 
-    // TODO: Set the ray origin.
-    ray.origin = m_eye;
+	ray.origin = m_eye;
+	ray.direction = m_lowerLeft + (m_horizontal * uv.x) + (m_vertical * uv.y) - m_eye;
 
-    // TODO: Calculate the ray direction.
-    ray.direction = glm::normalize(m_lowerLeft + (uv.x * m_horizontal) + (uv.y * m_vertical) - m_eye);
-
-    return ray;
+	return ray;
 }
 
 void Camera::CalculateViewport()
 {
-    // TODO: Calculate the viewport dimensions.
-    float viewportHeight = 2.0f;
-    float viewportWidth = viewportHeight * m_aspectRatio;
+	// convert degrees to radians
+	float theta = glm::radians(m_fov);
 
-    // TODO: Calculate the horizontal viewport vector.
-    m_horizontal = viewportWidth * m_right;
+	// tan = o / a
+	float viewportHeight = 2.0f * glm::tan(theta * 0.5f);
+	float viewportWidth = viewportHeight * m_aspectRatio;
 
-    // TODO: Calculate the vertical viewport vector.
-    m_vertical = viewportHeight * m_up;
+	m_horizontal = m_right * viewportWidth;
+	m_vertical = m_up * viewportHeight;
 
-    // TODO: Calculate the lower-left viewport position.
-    m_lowerLeft = m_eye + m_forward - (m_horizontal / 2.0f) - (m_vertical / 2.0f);
+	m_lowerLeft = m_eye + m_forward
+		- (m_horizontal * 0.5f)
+		- (m_vertical * 0.5f);
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include <glm/glm.hpp>
+#include <memory>
 
 struct Ray
 {
@@ -17,10 +18,12 @@ struct Ray
     glm::vec3 operator * (float t) const { return origin + direction * t; }
 };
 
+
 struct HitRecord
 {
-    glm::vec3 point{};
-    glm::vec3 normal{};
-    float t{};
-    glm::vec3 color{};
+    glm::vec3 point;
+    glm::vec3 normal;
+    float t;
+    std::shared_ptr<class Material> material;
 };
+
