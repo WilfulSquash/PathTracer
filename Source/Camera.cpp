@@ -25,7 +25,6 @@ void Camera::CalculateViewport()
 	// convert degrees to radians
 	float theta = glm::radians(m_fov);
 
-	// tan = o / a
 	float viewportHeight = 2.0f * glm::tan(theta * 0.5f);
 	float viewportWidth = viewportHeight * m_aspectRatio;
 

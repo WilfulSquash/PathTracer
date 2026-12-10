@@ -1,3 +1,4 @@
+
 #include "Renderer.h"
 #include "Framebuffer.h"
 #include "Camera.h"
@@ -22,74 +23,97 @@ int main()
     }
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
+
     Camera camera(static_cast<float>(WIDTH) / static_cast<float>(HEIGHT));
-	camera.SetView(glm::vec3{ 0, 3, 3 }, glm::vec3{ 0, 0, 0 });
+    camera.SetView(glm::vec3{ 0, 3, 3 }, glm::vec3{ 0, 0, -7 });
+
     Scene scene;
 
-    // Create diffuse materials.
     auto redMaterial = std::make_shared<Lambertian>(
-        glm::vec3{ 1, 0, 0 }
-    );
-
-    auto yellowMaterial = std::make_shared<Lambertian>(
-        glm::vec3{ 1, 1, 0 }
+        glm::vec3{ 0.8f, 0.1f, 0.1f }
     );
 
     auto greenMaterial = std::make_shared<Lambertian>(
-        glm::vec3{ 0, 1, 0 }
-    );
-
-    auto blueMaterial = std::make_shared<Lambertian>(
-        glm::vec3{ 0, 0, 1 }
+        glm::vec3{ 0.1f, 0.8f, 0.1f }
     );
 
     auto cyanMaterial = std::make_shared<Lambertian>(
-        glm::vec3{ 0, 1, 1 }
+        glm::vec3{ 0.2f, 0.7f, 0.8f }
     );
 
-    // Create a reflective metal material.
     auto metalMaterial = std::make_shared<Metal>(
         glm::vec3{ 0.8f, 0.8f, 0.8f },
-        0.2f
+        0.05f
     );
 
-    // Large red sphere
+    auto glassMaterial = std::make_shared<Dielectric>(
+        glm::vec3{ 1.0f, 1.0f, 1.0f },
+        1.50f
+    );
+
+    auto tintedGlassMaterial = std::make_shared<Dielectric>(
+        glm::vec3{ 0.5f, 0.8f, 1.0f },
+        1.33f
+    );
+
+    auto whiteLightMaterial = std::make_shared<Emissive>(
+        glm::vec3{ 1.0f, 1.0f, 1.0f },
+        5.0f
+    );
+
+    auto redLightMaterial = std::make_shared<Emissive>(
+        glm::vec3{ 1.0f, 0.1f, 0.1f },
+        3.0f
+    );
+
     scene.AddObject(std::make_unique<Sphere>(
-        glm::vec3{ 0, 0, -5 },
+        glm::vec3{ -3.0f, 0.0f, -7.0f },
         1.0f,
         redMaterial
     ));
 
-    // Yellow sphere
     scene.AddObject(std::make_unique<Sphere>(
-        glm::vec3{ 1, 0, -7 },
-        1.5f,
-        yellowMaterial
-    ));
-
-    // Green sphere
-    scene.AddObject(std::make_unique<Sphere>(
-        glm::vec3{ -1.5f, 0, -5 },
-        0.8f,
+        glm::vec3{ -5.0f, 0.0f, -8.0f },
+        1.0f,
         greenMaterial
     ));
 
-    // Blue sphere
     scene.AddObject(std::make_unique<Sphere>(
-        glm::vec3{ 1.5f, 0, -5 },
-        0.8f,
+        glm::vec3{ -1.0f, 0.0f, -7.0f },
+        1.0f,
         metalMaterial
     ));
 
-    // Cyan plane
-    scene.AddObject(std::make_unique<Plane>(
-        glm::vec3{ 0, -1, 0 },
-        glm::vec3{ 0, 1, 0 },
-        cyanMaterial
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 1.0f, 0.0f, -7.0f },
+        1.0f,
+        glassMaterial
     ));
 
-    // Render the scene using 50 samples per pixel.
-    scene.Render(framebuffer, camera, 1);
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 3.0f, 0.0f, -8.0f },
+        1.0f,
+        tintedGlassMaterial
+    ));
+
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ -2.0f, 3.0f, -7.0f },
+        0.7f,
+        whiteLightMaterial
+    ));
+
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 2.0f, 2.5f, -6.0f },
+        0.5f,
+        redLightMaterial
+    ));
+
+    scene.AddObject(std::make_unique<Plane>(
+        glm::vec3{ 0.0f, -1.0f, 0.0f },
+        glm::vec3{ 0.0f, 1.0f, 0.0f },
+        cyanMaterial
+    ));
+    scene.Render(framebuffer, camera, 25);
 
     bool quit = false;
 
@@ -110,13 +134,8 @@ int main()
         if (quit)
             break;
 
-        // Scene is already rendered, so don't clear the framebuffer.
-        // framebuffer.Clear();
-
-        // Upload the pixel data to the SDL texture.
         framebuffer.Update();
 
-        // Display the framebuffer texture.
         renderer.Present(framebuffer.GetTexture());
     }
 

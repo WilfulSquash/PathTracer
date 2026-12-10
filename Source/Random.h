@@ -16,14 +16,12 @@ namespace Random
         GetGenerator().seed(seed);
     }
 
-    // Generate a random float within the specified range
     inline float GetFloat(float min = 0.0f, float max = 1.0f)
     {
         std::uniform_real_distribution<float> distribution(min, max);
         return distribution(GetGenerator());
     }
 
-    // generate a vector with random components
     inline glm::vec3 GetVector(float min, float max)
     {
         return glm::vec3{
@@ -32,8 +30,7 @@ namespace Random
             GetFloat(min, max)
         };
     }
-
-    // generate a random point inside a unit sphere
+    
     inline glm::vec3 InUnitSphere()
     {
         while (true)
@@ -47,7 +44,6 @@ namespace Random
         }
     }
 
-    // generate a random unit vector
     inline glm::vec3 OnUnitSphere()
     {
         while (true)
