@@ -22,7 +22,6 @@ Ray Camera::GetRay(const glm::vec2& uv) const
 
 void Camera::CalculateViewport()
 {
-	// convert degrees to radians
 	float theta = glm::radians(m_fov);
 
 	float viewportHeight = 2.0f * glm::tan(theta * 0.5f);
@@ -34,4 +33,10 @@ void Camera::CalculateViewport()
 	m_lowerLeft = m_eye + m_forward
 		- (m_horizontal * 0.5f)
 		- (m_vertical * 0.5f);
+}
+
+void Camera::SetFieldOfView(float fov)
+{
+	m_fov = glm::clamp(fov, 1.0f, 179.0f);
+	CalculateViewport();
 }
